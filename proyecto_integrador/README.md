@@ -2,7 +2,7 @@
 
 **Curso:** Lenguajes y Autómatas II (SCD-1016)  
 **Equipo:** José Manuel, Oscar Mauricio, María Jesús, Jordi Geovany y Héctor Iván  
-**Tag actual:** `v0.2-hito2` (el Hito 3 se cierra con `v0.3-hito3`)
+**Tag actual:** `v0.3-hito3` (el Hito 4 se cierra con `v1.0-hito4`)
 
 Compilador escrito en C11 (`gcc -std=c11 -Wall -Wextra -Werror`, solo `libc`) con un parser descendente recursivo LL(1) hecho a mano. Las reglas están en [`../PROYECTO.md`](../PROYECTO.md) y el lenguaje en [`docs/gramatica.md`](docs/gramatica.md).
 
