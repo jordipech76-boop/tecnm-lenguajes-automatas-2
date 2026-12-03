@@ -16,13 +16,17 @@ Equipo: José Manuel, Oscar Mauricio, María Jesús, Jordi Geovany y Héctor
 | --tac de dos programas explicado en la demo | docs/guion_demo.md |
 | README, esta entrega, tag v0.3-hito3 y demo | README.md, este archivo, tag de Jordi |
 
-Resultado de `make test-hito3` al cerrar: ______ (llenar al correrlo en Colab)
+Resultado de `make test-hito3` al cerrar: **Hito 3: 15/15 pruebas superadas** (también `make test-hito1` 4/4 y `make test-hito2` 14/14). Las 5 pruebas propias coinciden con su `.esperado`, por ejemplo:
+
+```bash
+./lenguajito tests/propias/04_while.lj --tac | diff - tests/propias/04_while.esperado && echo OK
+```
 
 ## Tabla C-R-E-O
 | Integrante | IA que usó | Prompt | Qué se le corrigió |
 |---|---|---|---|
 | José Manuel | pendiente: lo manda José Manuel | | |
 | Oscar | pendiente: lo manda Oscar | | |
-| Jordi | pendiente: lo manda Jordi | | |
+| Jordi | Claude | Generar el TAC de las sentencias (`tac_gen.c`: declarar, asignar, print, bloques, if, if/else y while con shadowing `x.1`) y conectar `--tac` en `compilador.c`, siguiendo `tac.h` y las reglas del Plan del Hito 3 | La expresión de `int x = x + 1;` se traduce **antes** de declarar la `x` nueva (la de la derecha es la de afuera), y las etiquetas se piden antes de generar los cuerpos para que los ifs anidados no cambien la numeración |
 | Héctor | pendiente: lo manda Héctor | | |
-| María | Claude | Pedí las pruebas con TAC esperado, el Avance 3, el README, la entrega y el guion a partir del Plan del Hito 3 | (completar con lo que corrijas al revisarlo) |
+| María | Claude | Pedí las pruebas con TAC esperado, el Avance 3, el README, la entrega y el guion a partir del Plan del Hito 3 | El comando venía como `./compilador --tac archivo.lj`; se corrigió a `./lenguajito archivo.lj --tac` (así se llama el ejecutable y el modo va después del archivo). El Avance 3 se pasó al formato de 4 puntos de `avances.md` |
