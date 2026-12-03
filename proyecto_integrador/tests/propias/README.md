@@ -50,3 +50,21 @@ Para comprobarlas (desde `proyecto_integrador/`):
 ./lenguajito tests/propias/invalido3.lj --check | diff - tests/propias/invalido3.check && echo OK
 ./lenguajito tests/propias/valido4.lj --run | diff - tests/propias/valido4.out && echo OK
 ```
+
+## Pruebas de --tac (Hito 3)
+
+Cada programa tiene su `.esperado` con el TAC exacto que debe salir, ya optimizado.
+
+| Archivo | Qué cubre | Salida esperada |
+| :--- | :--- | :--- |
+| `01_suma_en_variable.lj` | `int a = 2 + 3;` se pliega y el temporal desaparece | `01_suma_en_variable.esperado` |
+| `02_comparacion_constante.lj` | `3 < 5` se pliega a `1` | `02_comparacion_constante.esperado` |
+| `03_ifelse.lj` | `if/else` con sus etiquetas `L1` y `L2` | `03_ifelse.esperado` |
+| `04_while.lj` | `while` con etiqueta de inicio y de salida | `04_while.esperado` |
+| `05_sombra_y_unario.lj` | menos unario y shadowing (`x.1`) | `05_sombra_y_unario.esperado` |
+
+Para comprobar una (desde `proyecto_integrador/`):
+
+```bash
+./lenguajito tests/propias/04_while.lj --tac | diff - tests/propias/04_while.esperado && echo OK
+```
