@@ -62,6 +62,14 @@ Cada programa tiene su `.esperado` con el TAC exacto que debe salir, ya optimiza
 | `03_ifelse.lj` | `if/else` con sus etiquetas `L1` y `L2` | `03_ifelse.esperado` |
 | `04_while.lj` | `while` con etiqueta de inicio y de salida | `04_while.esperado` |
 | `05_sombra_y_unario.lj` | menos unario y shadowing (`x.1`) | `05_sombra_y_unario.esperado` |
+| `06_desborde.lj` | `2147483647 + 1` y `-INT_MIN` se pliegan dando la vuelta, igual que en `--run` | `06_desborde.esperado` |
+
+## Casos límite (después del Hito 3)
+
+| Archivo | Qué cubre | Salida esperada |
+| :--- | :--- | :--- |
+| `invalido6.lj` | `INT_MIN / -1` en un divisor ya no truena `--check`; `5 / (1 < 0)` da `E04` | `invalido6.check` |
+| `invalido7.lj` | la `ñ` da un solo `S01` y `99999999999` es `S01` por no caber en `int` | `invalido7.check` |
 
 Para comprobar una (desde `proyecto_integrador/`):
 

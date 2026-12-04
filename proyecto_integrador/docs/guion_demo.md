@@ -34,7 +34,7 @@ Qué decir:
 - Al generar sale `_t0 = 2 * 3`, `_t1 = _t0 + 4`, `print _t1`.
 - Plegado: `_t0 = 6`, y al propagar `_t1 = 10`; el print queda `print 10`.
 - Código muerto: `_t0` y `_t1` ya nadie las lee y se quitan.
-- No se pliega una división entre cero ni un resultado que no cabe en un int.
+- Las cuentas dan la vuelta como un int de 32 bits, igual que en --run (`2147483647 + 1` queda `-2147483648`); lo único que no se pliega es una división entre cero, porque en --run es un error.
 
 ## 3. Cierre (15 s)
 "Corremos `make test-hito3` y pasa: **Hito 3: 15/15 pruebas superadas**." (mostrar el resultado en la terminal)

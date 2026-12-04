@@ -26,9 +26,9 @@ make test-hito3      # pruebas del Hito 3 (15/15)
 
 ### Hito 1
 
-- `--tokens`: `línea:columna TIPO lexema`, ignora espacios y comentarios `//`, termina en `EOF` y marca `S01` en caracteres inválidos.
+- `--tokens`: `línea:columna TIPO lexema`, ignora espacios y comentarios `//`, termina en `EOF` y marca `S01` en caracteres inválidos (una letra como `ñ` cuenta como un solo carácter, aunque en UTF-8 ocupe dos bytes).
 - `--ast`: declaraciones, asignaciones, `if/else`, `while`, `print`, bloques y expresiones con precedencia; el `-` unario es `(neg ...)` y el `+` unario no genera nodo.
-- `--check`: `S01` de sintaxis con recuperación (varios errores por pasada, máximo 20), `E01`, `E02` y `E04`, en `stdout` con el formato `archivo:línea:columna: error EXX: mensaje`.
+- `--check`: `S01` de sintaxis con recuperación (varios errores por pasada, máximo 20), `E01`, `E02` y `E04`, en `stdout` con el formato `archivo:línea:columna: error EXX: mensaje`. Un entero que no cabe en `int` (más de 2147483647) es `S01`; el mínimo se escribe `-2147483647 - 1`, como en C.
 
 ### Hito 2
 
@@ -44,7 +44,7 @@ make test-hito3      # pruebas del Hito 3 (15/15)
 
 - `--tac`: primero hace la misma revisión que `--check`; si hay errores los imprime y sale con 1 sin generar nada. Si no, sigue esta línea: AST → generar el TAC → plegar constantes → quitar código muerto → imprimir. Los dos pases de optimización se repiten mientras alguno siga cambiando algo.
   - **Generar** (`tac_expr.c`, `tac_gen.c`): expresiones, asignaciones, `print`, bloques, `if`, `if/else` y `while`. Temporales `_t0, _t1...` que no se repiten y etiquetas `L1, L2...`. Con shadowing, la variable de adentro lleva sufijo (`x.1`).
-  - **Plegar constantes** (`plegado.c`): resuelve las operaciones entre números y propaga los temporales. No pliega una división entre cero ni un resultado que no cabe en un `int`.
+  - **Plegar constantes** (`plegado.c`): resuelve las operaciones entre números y propaga los temporales. Las cuentas dan la vuelta como un `int` de 32 bits, igual que en `--run` (`2147483647 + 1` queda `-2147483648`); lo único que no pliega es una división entre cero.
   - **Código muerto** (`muerto.c`): quita los temporales que nadie usa y lo inalcanzable después de un `goto`. Nunca quita un `print`, una asignación a variable ni una etiqueta a la que alguien salta.
 - Ejemplo: `./lenguajito tests/tac/01_folding.lj --tac` imprime solo `print 10`.
 
@@ -52,12 +52,12 @@ make test-hito3      # pruebas del Hito 3 (15/15)
 
 - `--asm` (Hito 4): responde "todavía sin implementar" y sale con 1.
 - En `--tac`, `int x;` sin valor no genera instrucción (así lo acordamos en el plan). En `--run` esa variable vale 0; dentro de un `while`, en el TAC conservaría el valor de la vuelta anterior.
-- `E04` solo detecta la división entre una **constante** cero, como pide la especificación; con una variable que vale 0, el error aparece hasta `--run`.
+- `E04` solo detecta la división entre una **constante** cero, como pide la especificación (también si es una cuenta o comparación sin variables, como `5 / (1 < 0)`); con una variable que vale 0, el error aparece hasta `--run`.
 
 ## Pruebas
 
 - Pruebas del curso: `make test-hito1` (4/4), `make test-hito2` (14/14: los 9 programas de `tests/validos/` con `--run` y los 5 de `tests/invalidos/` con `--check`) y `make test-hito3` (15/15: las anteriores más `tests/tac/01_folding.lj` con `--tac`).
-- Pruebas propias en [`tests/propias/`](tests/propias/README.md): `valido1` a `valido3` (`--ast`), `invalido1` e `invalido2` (`--check`), `run1` a `run5` (`--run` con su `.out`) los casos de flujo y de recuperación (`invalido3` a `invalido5` y `valido4`) y `01` a `05` para `--tac`, cada uno con su `.esperado`.
+- Pruebas propias en [`tests/propias/`](tests/propias/README.md): `valido1` a `valido3` (`--ast`), `invalido1` e `invalido2` (`--check`), `run1` a `run5` (`--run` con su `.out`) los casos de flujo y de recuperación (`invalido3` a `invalido5` y `valido4`), `01` a `06` para `--tac`, cada uno con su `.esperado`, e `invalido6` e `invalido7` para los casos límite de `E04`, la `ñ` y los enteros fuera de rango.
 
 ## Archivos
 
